@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flutter test *)",
+      "Bash(xargs cat *)",
+      "Bash(flutter pub *)",
+      "Bash(flutter analyze *)",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); [print\\('package:', c.get\\('package_name'\\), '| oauth_clients:', len\\(c.get\\('oauth_client',[]\\)\\)\\) for c in d.get\\('client',[]\\)]\")",
+      "Bash(python -c \"import json; d=json.load\\(open\\('android/app/google-services.json'\\)\\); c=d['client'][0]; print\\('package:', c['client_info']['android_client_info']['package_name']\\); print\\('oauth clients:', len\\(c.get\\('oauth_client',[]\\)\\)\\); [print\\(' type', o.get\\('client_type'\\), '-', o.get\\('oauth_client_id','?'\\)[:20]+'...'\\) for o in c.get\\('oauth_client',[]\\)]\")",
+      "Bash(python -c \"import json; d=json.load\\(open\\('android/app/google-services.json'\\)\\); c=d['client'][0]; [print\\('  type', o.get\\('client_type'\\), '- has SHA1:', 'certificate_hash' in str\\(o\\)\\) for o in c.get\\('oauth_client',[]\\)]; certs=c.get\\('android_info',{}\\).get\\('certificate_hash',None\\); print\\('android_info cert:', certs\\)\")",
+      "Bash(python -c ' *)",
+      "Bash(flutter clean *)"
+    ]
+  }
+}
